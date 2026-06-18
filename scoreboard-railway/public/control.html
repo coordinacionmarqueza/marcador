@@ -1,0 +1,22 @@
+
+<!DOCTYPE html><html><head>
+<title>Control</title><script src="/socket.io/socket.io.js"></script>
+<style>body{font-family:Arial;max-width:900px;margin:auto;padding:20px}button,input{margin:5px;padding:10px}</style>
+</head><body>
+<h1>Panel de Control</h1>
+<input id="a" placeholder="Equipo A">
+<input id="b" placeholder="Equipo B">
+<button onclick="names()">Actualizar</button><br>
+<button onclick="goalA(1)">A +1</button><button onclick="goalA(-1)">A -1</button>
+<button onclick="goalB(1)">B +1</button><button onclick="goalB(-1)">B -1</button><br>
+<button onclick="socket.emit('start')">Iniciar</button>
+<button onclick="socket.emit('pause')">Pausar</button>
+<button onclick="socket.emit('reset')">Reset</button>
+<div id="state"></div>
+<script>
+const socket=io(); let current={};
+socket.on("state",s=>{current=s;state.innerHTML=JSON.stringify(s,null,2)});
+function names(){socket.emit("update",{teamA:a.value||current.teamA,teamB:b.value||current.teamB});}
+function goalA(v){socket.emit("update",{scoreA:Math.max(0,(current.scoreA||0)+v)})}
+function goalB(v){socket.emit("update",{scoreB:Math.max(0,(current.scoreB||0)+v)})}
+</script></body></html>

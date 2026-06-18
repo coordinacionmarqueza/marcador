@@ -1,0 +1,24 @@
+
+<!DOCTYPE html><html><head>
+<script src="/socket.io/socket.io.js"></script>
+<style>
+body{margin:0;background:transparent;font-family:Arial;color:white}
+.bar{width:900px;margin:20px auto;text-align:center}
+.timer{background:#1f5eb6;padding:10px;font-size:40px}
+.score{background:black;font-size:60px;padding:10px}
+.names{display:flex;justify-content:space-between;background:#0d47a1;padding:15px;font-size:32px}
+</style></head><body>
+<div class="bar">
+<div class="timer" id="t">00:00</div>
+<div class="names"><span id="a">TEAM A</span><span id="b">TEAM B</span></div>
+<div class="score"><span id="sa">0</span> - <span id="sb">0</span></div>
+</div>
+<script>
+const socket=io();
+socket.on("state",s=>{
+a.textContent=s.teamA;b.textContent=s.teamB;
+sa.textContent=s.scoreA;sb.textContent=s.scoreB;
+let m=Math.floor(s.seconds/60),sec=s.seconds%60;
+t.textContent=String(m).padStart(2,'0')+":"+String(sec).padStart(2,'0');
+});
+</script></body></html>
